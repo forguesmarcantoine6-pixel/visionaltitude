@@ -22,9 +22,12 @@ body main#contenu .clients-partners .clients-partners-title {
   text-align: center;
 }
 
+/* 4 logos per row from tablet up (7 logos: 4 + 3), 2 on phones; incomplete rows are centered. */
 .clients-partners-logos {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  --logos-per-row: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 1px;
   margin: 0;
   padding: 1px;
@@ -35,6 +38,8 @@ body main#contenu .clients-partners .clients-partners-title {
 .clients-partners-logos > li {
   display: grid;
   place-items: center;
+  flex: 0 0 calc((100% - (var(--logos-per-row) - 1) * 1px) / var(--logos-per-row));
+  box-sizing: border-box;
   min-width: 0;
   height: 136px;
   padding: 18px 14px;
@@ -62,6 +67,11 @@ body .clients-partners .clients-partners-logo--abd3 img {
   max-width: 140px;
 }
 
+/* Square dark badge: slightly shorter so it does not outweigh the wide logos. */
+body .clients-partners .clients-partners-logo--avantage-reno img {
+  height: 76px;
+}
+
 .clients-partners-spacing {
   margin-top: 40px;
 }
@@ -73,12 +83,6 @@ body .clients-partners .clients-partners-logo--abd3 img {
 
 .case-index-intro .clients-partners {
   margin-bottom: 40px;
-}
-
-@media (max-width: 1100px) {
-  .clients-partners-logos {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 620px) {
@@ -93,7 +97,7 @@ body .clients-partners .clients-partners-logo--abd3 img {
   }
 
   .clients-partners-logos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --logos-per-row: 2;
   }
 
   .clients-partners-logos > li {
@@ -107,6 +111,10 @@ body .clients-partners .clients-partners-logo--abd3 img {
 
   body .clients-partners .clients-partners-logo--abd3 img {
     max-width: 120px;
+  }
+
+  body .clients-partners .clients-partners-logo--avantage-reno img {
+    height: 64px;
   }
 
   .clients-partners-spacing {

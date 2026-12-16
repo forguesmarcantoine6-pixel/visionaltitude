@@ -170,7 +170,8 @@ check('Cross-tab changes, storage clearing and bfcache restore synchronize conse
 });
 
 check('Every tracked page has the same single-container bootstrap and valid banner assets', () => {
-  const files = execFileSync('git', ['ls-files', '-z'], { cwd: root, encoding: 'utf8' })
+  // Include untracked (but not ignored) pages so a new page is checked before it is committed.
+  const files = execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], { cwd: root, encoding: 'utf8' })
     .split('\0').filter(file => file.endsWith('.html') && !/^(templates|artifacts|\.edge-check|node_modules)\//.test(file));
   let tracked = 0;
   for (const file of files) {
@@ -189,7 +190,7 @@ check('Every tracked page has the same single-container bootstrap and valid bann
     }
     tracked++;
   }
-  assert.equal(tracked, 93);
+  assert.equal(tracked, 94);
 });
 
 console.log(`\n${checks} consent checks passed. No external requests sent.`);

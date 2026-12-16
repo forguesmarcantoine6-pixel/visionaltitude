@@ -4,7 +4,13 @@ node_modules
 node_modules/**
 .DS_Store
 AGENTS.md
+CLAUDE.md
+CONTEXTE_PROJET.md
 .edge-check
 .edge-check/**
-artifacts/performance-mobile-20261123
-artifacts/performance-mobile-20261123/**
+artifacts
+artifacts/**
+templates
+templates/**
+header-restored-scrolled.png
+header-restored-top.png
