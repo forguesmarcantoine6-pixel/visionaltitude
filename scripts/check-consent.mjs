@@ -190,7 +190,7 @@ check('Every tracked page has the same single-container bootstrap and valid bann
     }
     tracked++;
   }
-  assert.equal(tracked, 94);
+  assert.equal(tracked, 95);
 });
 
 console.log(`\n${checks} consent checks passed. No external requests sent.`);
